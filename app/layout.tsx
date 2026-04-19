@@ -10,6 +10,37 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bravetylivepro.com"),
+  alternates: {
+    canonical: "/",
+  },
+  keywords: [
+    "sonorisation Gabon",
+    "sonorisation Libreville",
+    "prestataire événementiel Gabon",
+    "prestation audio professionnelle Gabon",
+    "location matériel sonorisation Gabon",
+    "maintenance audio professionnelle Gabon",
+    "fabrication enceinte acoustique Gabon",
+    "ingénieur son Gabon",
+    "BRAVETY LIVE PRO",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+      "max-snippet": -1,
+    },
+  },
+  other: {
+    "geo.region": "GA-1",
+    "geo.placename": "Libreville",
+    "geo.position": "0.3901;9.4544",
+    ICBM: "0.3901, 9.4544",
+  },
   icons: {
     icon: brand.logoMark,
     shortcut: brand.logoMark,
@@ -26,7 +57,9 @@ export const metadata: Metadata = {
     description:
       "Expert audio événementiel, maintenance et conception de systèmes professionnels.",
     siteName: brand.name,
-    locale: "fr_FR",
+    url: "https://bravetylivepro.com",
+    locale: "fr_GA",
+    alternateLocale: ["fr_FR"],
     type: "website",
     images: [
       {
@@ -51,9 +84,61 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const themeInitScript = `(() => {
+    try {
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", prefersDark ? "dark" : "light");
+    } catch {}
+  })();`;
+
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: brand.name,
+    description:
+      "Sonorisation événementielle, maintenance et fabrication de systèmes audio professionnels au Gabon.",
+    url: "https://bravetylivepro.com",
+    image: `https://bravetylivepro.com${brand.ogImage}`,
+    telephone: brand.phone,
+    email: brand.email,
+    areaServed: [
+      {
+        "@type": "Country",
+        name: "Gabon",
+      },
+      {
+        "@type": "City",
+        name: "Libreville",
+      },
+    ],
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Libreville",
+      addressCountry: "GA",
+    },
+    sameAs: [brand.designer.instagram, `https://wa.me/${brand.whatsappNumber}`],
+    serviceType: [
+      "Sonorisation événementielle",
+      "Location de matériel audio",
+      "Maintenance audio professionnelle",
+      "Conception et fabrication de systèmes audio",
+    ],
+  };
+
   return (
-    <html lang="fr" className="h-full antialiased" data-theme="dark" suppressHydrationWarning>
+    <html
+      lang="fr"
+      className="h-full antialiased"
+      data-theme="dark"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body className="min-h-full bg-[var(--brand-bg)] text-[var(--brand-ink)]">
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
         <ScrollReveal />
         <div className="relative min-h-screen overflow-x-clip">
           <div className="pointer-events-none absolute -top-20 -right-[7.5rem] h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(255,173,58,0.35),rgba(255,173,58,0))]" />

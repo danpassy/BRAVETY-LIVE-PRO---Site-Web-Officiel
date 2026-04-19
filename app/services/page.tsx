@@ -9,6 +9,15 @@ export const metadata: Metadata = {
   title: "Services audio professionnels",
   description:
     "Prestations événementielles, maintenance/réparation et conception/fabrication de systèmes audio professionnels.",
+  alternates: {
+    canonical: "/services",
+  },
+  keywords: [
+    "services sonorisation Gabon",
+    "prestation événementielle Libreville",
+    "maintenance audio Gabon",
+    "fabrication système audio Gabon",
+  ],
 };
 
 export default function ServicesPage() {

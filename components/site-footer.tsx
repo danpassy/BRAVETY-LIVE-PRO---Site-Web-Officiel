@@ -12,9 +12,9 @@ export function SiteFooter() {
             <Image
               src={brand.logoPrimary}
               alt={`${brand.name} logo`}
-              width={200}
-              height={48}
-              className="h-auto w-auto max-w-[200px] rounded-md"
+              width={136}
+              height={30}
+              className="h-auto w-[120px] rounded-md sm:w-[136px]"
             />
           </span>
           <p className="mt-3 text-sm leading-6 text-[var(--brand-muted)]">

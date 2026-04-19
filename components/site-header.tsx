@@ -90,46 +90,38 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/70 bg-[color:var(--brand-bg)]/90 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" className="group flex items-center gap-3">
-          <span className="inline-flex items-center rounded-2xl border border-[var(--brand-border)] bg-[var(--panel-soft)] p-2 shadow-[0_10px_24px_-18px_rgba(12,36,52,0.65)] transition group-hover:border-[var(--brand-primary)]">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-1 sm:px-6 sm:py-1.5 lg:px-8">
+        <Link href="/" className="group flex items-center gap-1">
+          <span className="inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-[var(--brand-border)] bg-[var(--panel-soft)] p-0.5 shadow-[0_8px_20px_-16px_rgba(12,36,52,0.65)] transition group-hover:border-[var(--brand-primary)] sm:h-9 sm:w-9 sm:p-1">
             <Image
               src={brand.logoMark}
               alt={`${brand.name} logo`}
-              width={30}
-              height={30}
-              className="rounded-md md:hidden"
-              priority
-            />
-            <Image
-              src={brand.logoPrimary}
-              alt={`${brand.name} logo principal`}
-              width={180}
-              height={42}
-              className="hidden h-auto w-auto max-w-[180px] rounded-md md:block"
+              width={32}
+              height={32}
+              className="h-full w-full rounded-full object-cover"
               priority
             />
           </span>
-          <p className="text-xs text-[var(--brand-muted)] transition-colors group-hover:text-[var(--brand-primary)] md:hidden">
+          <p className="text-[11px] text-[var(--brand-muted)] transition-colors group-hover:text-[var(--brand-primary)] md:hidden">
             BLivePro
           </p>
         </Link>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-1.5 md:hidden">
           <ThemeToggle />
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--brand-border)] bg-[var(--panel-soft)] text-[var(--brand-ink)] transition hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--brand-border)] bg-[var(--panel-soft)] text-[var(--brand-ink)] transition hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
           >
-            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileMenuOpen ? <X className="h-3.5 w-3.5" /> : <Menu className="h-3.5 w-3.5" />}
           </button>
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2 md:flex">
           <ThemeToggle />
-          <nav className="hidden items-center gap-6 lg:flex">
+          <nav className="hidden items-center gap-5 lg:flex">
             {navItems.map((item) => {
               const targetHref =
                 pathname === "/" && sectionByPath[item.href]
@@ -163,7 +155,7 @@ export function SiteHeader() {
 
           <Link
             href="/contact"
-            className="rounded-full bg-[var(--brand-primary)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-primary-dark)]"
+            className="rounded-full bg-[var(--brand-primary)] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--brand-primary-dark)]"
           >
             Demander un devis
           </Link>
@@ -171,7 +163,7 @@ export function SiteHeader() {
       </div>
 
       {mobileMenuOpen ? (
-        <nav className="border-t border-white/70 px-3 py-3 md:hidden">
+        <nav className="border-t border-white/70 px-3 py-2 md:hidden">
           <div className="grid gap-2">
             {navItems.map((item) => {
               const targetHref =
@@ -194,7 +186,7 @@ export function SiteHeader() {
                   href={targetHref}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
-                    "rounded-xl border px-3 py-2 text-sm font-semibold transition-colors",
+                    "rounded-xl border px-3 py-1.5 text-sm font-semibold transition-colors",
                     active
                       ? "border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white"
                       : "border-[var(--brand-border)] bg-[var(--panel-soft)] text-[var(--brand-ink)] hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]",
@@ -209,7 +201,7 @@ export function SiteHeader() {
       ) : null}
 
       {pathname === "/" && activeSectionItem ? (
-        <div className="border-t border-white/60 px-4 py-1.5 text-xs font-semibold tracking-[0.08em] text-[var(--brand-primary)] uppercase sm:px-6 lg:px-8">
+        <div className="border-t border-white/60 px-4 py-1 text-[11px] font-semibold tracking-[0.08em] text-[var(--brand-primary)] uppercase sm:px-6 lg:px-8">
           Section actuelle: {activeSectionItem.label}
         </div>
       ) : null}

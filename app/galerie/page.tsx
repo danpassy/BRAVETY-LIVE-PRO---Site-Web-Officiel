@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   title: "Galerie photos & vidéos",
   description:
     "Retrouvez toutes les photos et vidéos BRAVETY LIVE PRO sur une page galerie dédiée.",
+  alternates: {
+    canonical: "/galerie",
+  },
+  keywords: [
+    "photos sonorisation Gabon",
+    "vidéos prestations événementielles Libreville",
+    "galerie audio professionnel Gabon",
+  ],
 };
 
 export default function GaleriePage() {

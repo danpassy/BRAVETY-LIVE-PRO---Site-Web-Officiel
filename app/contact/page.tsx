@@ -9,6 +9,14 @@ export const metadata: Metadata = {
   title: "Contact & devis",
   description:
     "Contactez BRAVETY LIVE PRO et envoyez votre demande de devis audio professionnel.",
+  alternates: {
+    canonical: "/contact",
+  },
+  keywords: [
+    "devis sonorisation Gabon",
+    "contact prestataire événementiel Libreville",
+    "devis audio professionnel Gabon",
+  ],
 };
 
 export default function ContactPage() {

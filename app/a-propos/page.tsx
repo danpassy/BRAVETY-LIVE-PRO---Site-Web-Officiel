@@ -8,6 +8,14 @@ export const metadata: Metadata = {
   title: "À propos",
   description:
     "Découvrez la vision et l'approche technique de BRAVETY LIVE PRO.",
+  alternates: {
+    canonical: "/a-propos",
+  },
+  keywords: [
+    "à propos BRAVETY LIVE PRO",
+    "expert sonorisation Gabon",
+    "ingénierie audio Libreville",
+  ],
 };
 
 export default function AproposPage() {

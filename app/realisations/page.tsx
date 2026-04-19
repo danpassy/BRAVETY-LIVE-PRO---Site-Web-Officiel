@@ -10,6 +10,14 @@ export const metadata: Metadata = {
   title: "Réalisations",
   description:
     "Découvrez des réalisations en événementiel, maintenance et conception de systèmes audio professionnels.",
+  alternates: {
+    canonical: "/realisations",
+  },
+  keywords: [
+    "réalisations sonorisation Gabon",
+    "portfolio événementiel Libreville",
+    "projets audio professionnels Gabon",
+  ],
 };
 
 export default function RealisationsPage() {

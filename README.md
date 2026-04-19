@@ -122,6 +122,107 @@ Checklist deploiement:
 - Verifier `npm run build`.
 - Tester une soumission reelle depuis `/contact` apres mise en ligne.
 
+## Docker
+
+Le projet est configure pour Docker avec `output: "standalone"` (build Next optimise pour conteneur).
+
+Fichiers ajoutes:
+- `Dockerfile` (multi-stage, image de production)
+- `.dockerignore`
+- `docker-compose.yml`
+
+### Build et run avec Docker
+
+Prerequis: Docker Desktop doit etre demarre (daemon actif).
+
+1. Construire l'image:
+
+```bash
+docker build -t bravety-live-pro .
+```
+
+2. Lancer le conteneur (sans SMTP):
+
+```bash
+docker run --rm -p 3000:3000 bravety-live-pro
+```
+
+3. Lancer le conteneur avec variables SMTP:
+
+```bash
+cp .env.example .env.local
+docker run --rm -p 3000:3000 --env-file .env.local bravety-live-pro
+```
+
+### Run avec Docker Compose
+
+Run sans SMTP:
+
+```bash
+docker compose up --build -d
+```
+
+Run avec SMTP depuis `.env.local`:
+
+```bash
+cp .env.example .env.local
+set -a
+source .env.local
+set +a
+docker compose up --build -d
+```
+
+Arreter:
+
+```bash
+docker compose down
+```
+
+## CI/CD GitHub Actions
+
+Le repository est configure avec 3 workflows:
+
+- `CI` (`.github/workflows/ci.yml`)
+- `Deploy Preview (Vercel)` (`.github/workflows/deploy-preview.yml`)
+- `Deploy Production (Vercel)` (`.github/workflows/deploy-production.yml`)
+
+### Ce que fait chaque workflow
+
+- CI: lance `npm ci`, `npm run lint`, `npm run build` sur `push` (`main`, `develop`) et sur `pull_request`.
+- Preview: deploie automatiquement une version preview Vercel pour chaque PR (hors draft) et poste l'URL en commentaire.
+- Production: deploie automatiquement en production Vercel a chaque `push` sur `main` (et manuellement via `workflow_dispatch`).
+
+### Secrets GitHub requis
+
+Dans `Settings > Secrets and variables > Actions`, ajouter:
+
+- `VERCEL_TOKEN`
+- `VERCEL_ORG_ID`
+- `VERCEL_PROJECT_ID`
+
+### Recuperer les identifiants Vercel
+
+1. Installer et connecter le CLI:
+
+```bash
+npm i -g vercel
+vercel login
+```
+
+2. Depuis la racine du projet:
+
+```bash
+vercel link
+```
+
+3. Recuperer les valeurs dans `.vercel/project.json`:
+
+- `orgId` -> `VERCEL_ORG_ID`
+- `projectId` -> `VERCEL_PROJECT_ID`
+
+4. Recuperer le token personnel:
+- Vercel Dashboard > Settings > Tokens -> creer un token -> `VERCEL_TOKEN`
+
 ## Maintenance Contenu
 
 - Modifier textes, contacts, services, references dans `lib/site-data.ts`.
