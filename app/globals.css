@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --brand-bg: #f4f6f2;
+  --brand-surface: #eaf0ec;
+  --panel-bg: #ffffff;
+  --panel-soft: #f8fbff;
+  --brand-ink: #0f2333;
+  --brand-muted: #496072;
+  --brand-primary: #0e6998;
+  --brand-primary-dark: #0a547a;
+  --brand-highlight: #ffad3a;
+  --brand-border: #d7e2dd;
+
+  --font-display: "Avenir Next Condensed", "Futura", "Trebuchet MS", sans-serif;
+  --font-body: "Avenir Next", "Gill Sans", "Trebuchet MS", sans-serif;
+}
+
+html[data-theme="dark"] {
+  --brand-bg: #0a1218;
+  --brand-surface: #13222f;
+  --panel-bg: #101f2a;
+  --panel-soft: #162734;
+  --brand-ink: #ebf4ff;
+  --brand-muted: #b7cad9;
+  --brand-primary: #54b8ea;
+  --brand-primary-dark: #3197cc;
+  --brand-highlight: #f4b451;
+  --brand-border: #243848;
+}
+
+@theme inline {
+  --color-background: var(--brand-bg);
+  --color-foreground: var(--brand-ink);
+  --font-sans: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--brand-bg), #ffffff 18%) 0%, var(--brand-bg) 35%, color-mix(in oklab, var(--brand-bg), #000000 5%) 100%),
+    radial-gradient(circle at 15% 20%, color-mix(in oklab, var(--brand-highlight), transparent 82%), transparent 35%);
+  color: var(--brand-ink);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--brand-primary), #ffffff 30%);
+  color: #0f2333;
+}
+
+html[data-theme="dark"] ::selection {
+  background: color-mix(in oklab, var(--brand-primary), #000000 30%);
+  color: #eaf4ff;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.fade-up {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+html.reveal-ready .fade-up {
+  opacity: 0;
+  transform: translateY(26px) scale(0.992);
+  filter: blur(3px);
+  will-change: opacity, transform, filter;
+  transition:
+    opacity 860ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 860ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 860ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+html.reveal-ready .fade-up.fade-media {
+  transform: translateY(34px) scale(0.985);
+  filter: blur(5px);
+  transition:
+    opacity 1150ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1150ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.reveal-ready .fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  html.reveal-ready .fade-up,
+  html.reveal-ready .fade-up.fade-media,
+  html.reveal-ready .fade-up.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
