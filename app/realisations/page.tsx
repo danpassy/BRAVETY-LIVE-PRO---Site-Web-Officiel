@@ -9,7 +9,7 @@ import { achievements } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "Réalisations",
   description:
-    "Découvrez des réalisations en événementiel, maintenance et conception de systèmes audio professionnels.",
+    "Découvrez des réalisations en événementiel, maintenance, location et conception de systèmes audio professionnels.",
   alternates: {
     canonical: "/realisations",
   },

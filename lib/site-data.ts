@@ -32,17 +32,53 @@ export const references = [
   "Interventions sur tout le territoire gabonais",
 ];
 
+export const commercialPillars = [
+  {
+    title: "Vente & location événementielle",
+    text: "Baffles, consoles, micros, amplis, câbles, pieds, accessoires et packs prêts à déployer.",
+  },
+  {
+    title: "Organisation son & régie",
+    text: "Étude du lieu, installation, tests, exploitation live et supervision technique pendant l'événement.",
+  },
+  {
+    title: "Scène, câblage & systèmes complets",
+    text: "Solutions adaptées aux mariages, cérémonies, meetings, retraits de deuil et événements corporate.",
+  },
+];
+
+export const equipmentCategories = [
+  "Baffles actifs/passifs",
+  "Micros filaires et HF",
+  "Consoles et régies",
+  "Amplis et processeurs",
+  "Câbles et connectiques",
+  "Scènes, pieds et supports",
+];
+
+export const eventTypes = [
+  "Mariages",
+  "Cérémonies religieuses",
+  "Meetings politiques",
+  "Retraits de deuil",
+  "Conférences",
+  "Concerts",
+  "Événements d'entreprise",
+  "Cérémonies institutionnelles",
+];
+
 export const services = [
   {
-    title: "Prestations événementielles",
+    title: "Événementiel, vente & location",
     slug: "evenementiel",
     image: "/assets/services/evenementiel.png",
     summary:
-      "Conception, installation, exploitation et location d'équipements audio pour conférences, concerts et cérémonies institutionnelles.",
+      "Vente, location, installation et exploitation d'équipements audio pour cérémonies, meetings, concerts, conférences et événements privés.",
     bullets: [
       "Étude technique du site",
-      "Location de matériel audio professionnel",
+      "Vente et location de baffles, câbles, micros et régies",
       "Sonorisation FOH / retours",
+      "Scène, supports et accessoires événementiels",
       "Régie et ingénierie live",
       "Supervision pendant l'événement",
     ],

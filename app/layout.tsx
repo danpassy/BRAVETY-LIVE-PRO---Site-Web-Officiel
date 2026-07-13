@@ -17,6 +17,11 @@ export const metadata: Metadata = {
     "sonorisation Gabon",
     "sonorisation Libreville",
     "prestataire événementiel Gabon",
+    "vente matériel événementiel Gabon",
+    "vente baffles Gabon",
+    "location baffles Gabon",
+    "location câbles audio Gabon",
+    "scène événementielle Gabon",
     "prestation audio professionnelle Gabon",
     "location matériel sonorisation Gabon",
     "maintenance audio professionnelle Gabon",
@@ -51,11 +56,11 @@ export const metadata: Metadata = {
     template: `%s | ${brand.name}`,
   },
   description:
-    "Prestations événementielles, maintenance et fabrication de systèmes audio professionnels au Gabon. Demandez un devis rapide.",
+    "Vente, location, sonorisation événementielle, maintenance et fabrication de systèmes audio professionnels au Gabon. Demandez un devis rapide.",
   openGraph: {
     title: `${brand.name} | Audio Professionnel au Gabon`,
     description:
-      "Expert audio événementiel, maintenance et conception de systèmes professionnels.",
+      "Vente, location, organisation son, maintenance et conception de systèmes audio professionnels.",
     siteName: brand.name,
     url: "https://bravetylivepro.com",
     locale: "fr_GA",
@@ -74,7 +79,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${brand.name} | Audio Professionnel au Gabon`,
     description:
-      "Expert audio événementiel, maintenance et conception de systèmes professionnels.",
+      "Vente, location, sonorisation événementielle, maintenance et conception de systèmes professionnels.",
     images: [brand.ogImage],
   },
 };
@@ -96,7 +101,7 @@ export default function RootLayout({
     "@type": "ProfessionalService",
     name: brand.name,
     description:
-      "Sonorisation événementielle, maintenance et fabrication de systèmes audio professionnels au Gabon.",
+      "Vente, location, sonorisation événementielle, maintenance et fabrication de systèmes audio professionnels au Gabon.",
     url: "https://bravetylivepro.com",
     image: `https://bravetylivepro.com${brand.ogImage}`,
     telephone: brand.phone,
@@ -119,7 +124,9 @@ export default function RootLayout({
     sameAs: [brand.designer.instagram, `https://wa.me/${brand.whatsappNumber}`],
     serviceType: [
       "Sonorisation événementielle",
+      "Vente de matériel événementiel",
       "Location de matériel audio",
+      "Organisation son pour événements",
       "Maintenance audio professionnelle",
       "Conception et fabrication de systèmes audio",
     ],
