@@ -1,89 +1,53 @@
 "use client";
 
-import { Laptop, Moon, Sun } from "lucide-react";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { Moon, Sun } from "lucide-react";
+import { useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
-type ThemePreference = "system" | "light" | "dark";
 
-function subscribeToSystemTheme(onStoreChange: () => void) {
-  if (typeof window === "undefined") {
-    return () => {};
+const themeListeners = new Set<() => void>();
+
+function getThemeSnapshot(): Theme {
+  if (typeof document !== "undefined") {
+    return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
   }
-
-  const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-  const listener = () => onStoreChange();
-
-  if (typeof mediaQuery.addEventListener === "function") {
-    mediaQuery.addEventListener("change", listener);
-    return () => mediaQuery.removeEventListener("change", listener);
-  }
-
-  mediaQuery.addListener(listener);
-  return () => mediaQuery.removeListener(listener);
+  return "dark";
 }
 
-function getSystemThemeSnapshot(): Theme {
-  if (typeof window === "undefined") {
-    return "dark";
-  }
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+function subscribeToTheme(onStoreChange: () => void) {
+  themeListeners.add(onStoreChange);
+  return () => themeListeners.delete(onStoreChange);
+}
+
+function applyTheme(theme: Theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  window.localStorage.setItem("theme", theme);
+  themeListeners.forEach((listener) => listener());
 }
 
 export function ThemeToggle() {
-  const [preference, setPreference] = useState<ThemePreference>("system");
-  const systemTheme = useSyncExternalStore<Theme>(
-    subscribeToSystemTheme,
-    getSystemThemeSnapshot,
-    () => "dark",
-  );
-  const activeTheme: Theme = preference === "system" ? systemTheme : preference;
-
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", activeTheme);
-  }, [activeTheme]);
+  const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, () => "dark");
 
   function toggleTheme() {
-    setPreference((current) => {
-      if (current === "system") {
-        return "light";
-      }
-      if (current === "light") {
-        return "dark";
-      }
-      return "system";
-    });
+    applyTheme(theme === "dark" ? "light" : "dark");
   }
 
-  const title =
-    preference === "system"
-      ? "Mode automatique (réglage de l'appareil)"
-      : activeTheme === "dark"
-        ? "Mode nuit forcé"
-        : "Mode jour forcé";
+  const title = theme === "dark" ? "Passer en mode jour" : "Passer en mode nuit";
 
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--brand-border)] bg-[var(--brand-surface)]/75 text-[var(--brand-ink)] transition hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] md:h-auto md:w-auto md:gap-2 md:px-3 md:py-2 md:text-xs md:font-semibold"
-      aria-label="Basculer entre mode automatique, mode jour et mode nuit"
+      className="relative z-10 inline-flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-[var(--brand-border)] bg-[var(--brand-surface)]/75 text-[var(--brand-ink)] transition hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] lg:h-auto lg:w-auto lg:gap-2 lg:px-3 lg:py-2 lg:text-xs lg:font-semibold"
+      aria-label={title}
       title={title}
     >
-      {preference === "system" ? (
-        <Laptop className="h-3.5 w-3.5 md:h-4 md:w-4" />
-      ) : activeTheme === "dark" ? (
-        <Moon className="h-3.5 w-3.5 md:h-4 md:w-4" />
+      {theme === "dark" ? (
+        <Moon className="h-4 w-4" />
       ) : (
-        <Sun className="h-3.5 w-3.5 md:h-4 md:w-4" />
+        <Sun className="h-4 w-4" />
       )}
-      <span className="hidden md:inline">
-        {preference === "system"
-          ? "Auto"
-          : activeTheme === "dark"
-            ? "Nuit"
-            : "Jour"}
-      </span>
+      <span className="hidden lg:inline">{theme === "dark" ? "Nuit" : "Jour"}</span>
     </button>
   );
 }

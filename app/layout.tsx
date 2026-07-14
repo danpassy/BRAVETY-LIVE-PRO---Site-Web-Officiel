@@ -18,7 +18,8 @@ export const metadata: Metadata = {
     "sonorisation Libreville",
     "prestataire événementiel Gabon",
     "vente matériel événementiel Gabon",
-    "vente baffles Gabon",
+    "vente enceintes professionnelles Gabon",
+    "location enceintes professionnelles Gabon",
     "location baffles Gabon",
     "location câbles audio Gabon",
     "scène événementielle Gabon",
@@ -91,6 +92,11 @@ export default function RootLayout({
 }>) {
   const themeInitScript = `(() => {
     try {
+      const savedTheme = window.localStorage.getItem("theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        return;
+      }
       const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
       document.documentElement.setAttribute("data-theme", prefersDark ? "dark" : "light");
     } catch {}

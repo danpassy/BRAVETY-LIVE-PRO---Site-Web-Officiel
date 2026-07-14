@@ -89,7 +89,7 @@ export function SiteHeader() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/70 bg-[color:var(--brand-bg)]/90 backdrop-blur">
+    <header className="sticky top-0 z-[70] border-b border-white/70 bg-[color:var(--brand-bg)]/95 backdrop-blur">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-1 sm:px-6 sm:py-1.5 lg:px-8">
         <Link href="/" className="group flex items-center gap-1">
           <span className="inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-[var(--brand-border)] bg-[var(--panel-soft)] p-0.5 shadow-[0_8px_20px_-16px_rgba(12,36,52,0.65)] transition group-hover:border-[var(--brand-primary)] sm:h-9 sm:w-9 sm:p-1">
@@ -102,26 +102,28 @@ export function SiteHeader() {
               priority
             />
           </span>
-          <p className="text-[11px] text-[var(--brand-muted)] transition-colors group-hover:text-[var(--brand-primary)] md:hidden">
+          <p className="text-[11px] text-[var(--brand-muted)] transition-colors group-hover:text-[var(--brand-primary)] lg:hidden">
             BLivePro
           </p>
         </Link>
 
-        <div className="flex items-center gap-1.5 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <ThemeToggle />
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--brand-border)] bg-[var(--panel-soft)] text-[var(--brand-ink)] transition hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
+            aria-controls="mobile-navigation"
+            aria-expanded={mobileMenuOpen}
+            className="relative z-10 inline-flex h-11 w-11 touch-manipulation items-center justify-center rounded-full border border-[var(--brand-border)] bg-[var(--panel-soft)] text-[var(--brand-ink)] transition hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
           >
-            {mobileMenuOpen ? <X className="h-3.5 w-3.5" /> : <Menu className="h-3.5 w-3.5" />}
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
 
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           <ThemeToggle />
-          <nav className="hidden items-center gap-5 lg:flex">
+          <nav className="flex items-center gap-5">
             {navItems.map((item) => {
               const targetHref =
                 pathname === "/" && sectionByPath[item.href]
@@ -163,7 +165,10 @@ export function SiteHeader() {
       </div>
 
       {mobileMenuOpen ? (
-        <nav className="border-t border-white/70 px-3 py-2 md:hidden">
+        <nav
+          id="mobile-navigation"
+          className="border-t border-white/70 bg-[color:var(--brand-bg)]/98 px-3 py-3 shadow-lg lg:hidden"
+        >
           <div className="grid gap-2">
             {navItems.map((item) => {
               const targetHref =

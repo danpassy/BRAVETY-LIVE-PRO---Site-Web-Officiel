@@ -35,7 +35,7 @@ export const references = [
 export const commercialPillars = [
   {
     title: "Vente & location événementielle",
-    text: "Baffles, consoles, micros, amplis, câbles, pieds, accessoires et packs prêts à déployer.",
+    text: "Enceintes professionnelles (baffles), consoles, micros, amplis, câbles, pieds, accessoires et packs prêts à déployer.",
   },
   {
     title: "Organisation son & régie",
@@ -48,7 +48,7 @@ export const commercialPillars = [
 ];
 
 export const equipmentCategories = [
-  "Baffles actifs/passifs",
+  "Enceintes actives/passives",
   "Micros filaires et HF",
   "Consoles et régies",
   "Amplis et processeurs",
@@ -76,7 +76,7 @@ export const services = [
       "Vente, location, installation et exploitation d'équipements audio pour cérémonies, meetings, concerts, conférences et événements privés.",
     bullets: [
       "Étude technique du site",
-      "Vente et location de baffles, câbles, micros et régies",
+      "Vente et location d'enceintes professionnelles, câbles, micros et régies",
       "Sonorisation FOH / retours",
       "Scène, supports et accessoires événementiels",
       "Régie et ingénierie live",

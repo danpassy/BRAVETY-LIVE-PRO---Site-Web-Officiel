@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   keywords: [
     "services sonorisation Gabon",
     "vente matériel événementiel Gabon",
+    "location enceintes professionnelles Gabon",
     "location baffles Gabon",
     "prestation événementielle Libreville",
     "maintenance audio Gabon",
